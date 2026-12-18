@@ -4712,6 +4712,10 @@ function loadQueuedImages() {
     }
 }
 
+function galleryPreviewUrl(source) {
+    return "thumbnails/" + source + ".webp";
+}
+
 const photoRevealObserver = "IntersectionObserver" in window
     ? new IntersectionObserver(entries => {
         entries.forEach(entry => {
@@ -4783,7 +4787,7 @@ function renderConfiguredPhotos() {
         const figure = document.createElement("figure");
         figure.className = "photo-item";
         const image = document.createElement("img");
-        image.dataset.src = photo.src;
+        image.dataset.src = galleryPreviewUrl(photo.src);
         image.alt = photo.filename;
         image.loading = "lazy";
         image.decoding = "async";
@@ -4798,11 +4802,11 @@ function renderConfiguredPhotos() {
         }, { once: true });
         image.tabIndex = 0;
         image.setAttribute("role", "button");
-        image.addEventListener("click", () => openPhoto(image.src, photo.filename));
+        image.addEventListener("click", () => openPhoto(photo.src, photo.filename));
         image.addEventListener("keydown", event => {
             if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
-                openPhoto(image.src, photo.filename);
+                openPhoto(photo.src, photo.filename);
             }
         });
         const caption = document.createElement("figcaption");
