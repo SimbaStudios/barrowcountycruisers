@@ -3307,6 +3307,33 @@ body.theme-christmas:not(.martin-strong-theme) .holiday-trim {
 @media(forced-colors:active) {
     .theme-christmas .cover-copy em { color:CanvasText; }
 }
+.club-awards { margin:clamp(36px,5vw,72px) 0 0; padding:clamp(22px,3.5vw,48px); border:1px solid var(--line); border-radius:20px; background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 9%,var(--panel)),var(--panel) 48%); }
+.club-awards h2 { margin:10px 0 10px; }
+.club-awards p { color:var(--copy); line-height:1.65; max-width:72ch; margin:0; }
+.club-award-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; padding:0; margin:clamp(20px,3vw,36px) 0; list-style:none; }
+.club-award-list li { display:flex; align-items:center; gap:14px; padding:16px; border:1px solid var(--line); border-radius:13px; color:var(--ink); background:color-mix(in srgb,var(--bg-soft) 65%,transparent); min-width:0; }
+.club-award-icon { width:42px; height:42px; flex:0 0 42px; display:grid; place-items:center; border-radius:11px; color:var(--signal); background:color-mix(in srgb,var(--accent) 13%,transparent); }
+.club-award-icon svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
+.club-award-list strong,.club-award-list small { display:block; }
+.club-award-list strong { font-size:1rem; line-height:1.3; }
+.club-award-list small { color:var(--copy); font-size:.8rem; line-height:1.4; margin-top:3px; }
+.club-awards .award-note { border-top:1px solid var(--line); padding-top:18px; font-size:.92rem; max-width:none; }
+.home-slideshow { position:relative; overflow:hidden; }
+.home-slideshow img { pointer-events:none; }
+.home-slideshow .slide-layer { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.5s ease-in-out; }
+.home-slideshow .slide-layer.is-visible { opacity:1; }
+.showcase .cover.home-slideshow { position:absolute; }
+.club-story .story-slideshow { display:block; width:100%; aspect-ratio:3/2; border:0; padding:0; border-radius:14px; cursor:zoom-in; background:var(--panel); }
+.home-slide-controls { display:none; }
+.home-slide-controls button { display:grid; place-items:center; width:36px; height:36px; padding:0; border:1px solid var(--line); border-radius:50%; background:var(--panel); color:var(--ink); font:600 1rem/1 "Segoe UI",sans-serif; cursor:pointer; }
+.home-slide-controls button:hover { border-color:var(--signal); color:var(--signal); }
+.home-slide-controls .slide-count { font:600 .78rem/1 "Segoe UI",sans-serif; letter-spacing:.08em; padding:0 4px; }
+.showcase .home-slide-controls { position:absolute; right:clamp(16px,4vw,64px); bottom:24px; z-index:2; }
+.story-slide-controls { justify-content:flex-end; margin-top:10px; }
+.story-slide-controls button { width:36px; height:36px; padding:0; border:1px solid var(--line); border-radius:50%; background:var(--panel); color:var(--ink); }
+@media (prefers-reduced-motion:reduce) { .home-slideshow .slide-layer { transition:none; } }
+@media(max-width:850px) { .club-award-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:520px) { .club-award-list { grid-template-columns:1fr; gap:8px; } .club-award-list li { padding:11px 12px; } }
 </style>
 </head>
 
@@ -3527,14 +3554,14 @@ body.theme-christmas:not(.martin-strong-theme) .holiday-trim {
         <div class="cover-copy">
             <div class="kicker">Winder, Georgia</div>
             <h1>Barrow County<br><em>Cruisers</em></h1>
-            <p>Join us in Winder for car, bike and truck shows that support local families.</p>
+            <p>Meet a Winder-area community celebrating cars, trucks and bikes of every style. Join the Cruisers for monthly shows and share your ride.</p>
             <div class="cover-actions">
             <button class="action" onclick="openPage('events')">View shows <span>→</span></button>
             <a class="club-link" href="https://www.facebook.com/share/g/1GnszEgoTB/" target="_blank" rel="noopener noreferrer">Facebook group</a>
             </div>
         </div>
-        <button class="cover" aria-label="Enlarge featured car" onclick="openPhoto(this.firstElementChild.src,this.firstElementChild.alt,'IMG_2422.webp')">
-            <img src="trunk-or-treat-2026/Show%20Photos/IMG_2422.webp" alt="Red classic car at Trunk or Treat" fetchpriority="high">
+        <button class="cover home-slideshow" id="homeCarSlideshow" aria-label="Enlarge featured car">
+            <img class="slide-layer is-visible" src="trunk-or-treat-2026/Show%20Photos/IMG_2422.webp" alt="Red classic car at Trunk or Treat" fetchpriority="high">
         </button>
         <svg class="winter-town" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
             <defs>
@@ -3601,12 +3628,31 @@ body.theme-christmas:not(.martin-strong-theme) .holiday-trim {
         <button onclick="openPage('events')">All shows →</button></div>
         <div id="homeSchedule"></div>
         <div class="club-story">
-            <img loading="lazy" src="veterans-day-2026/Show%20Photos/IMG_2340.webp" alt="Trophy presentation at Honoring Our Veterans" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+            <div class="story-slideshow-wrap">
+            <button class="home-slideshow story-slideshow" id="homeStorySlideshow" aria-label="Enlarge club photo">
+                <img class="slide-layer is-visible" loading="lazy" src="veterans-day-2026/Show%20Photos/IMG_2340.webp" alt="Trophy presentation at Honoring Our Veterans">
+            </button>
+            </div>
             <div><div class="kicker">About the club</div><h2>Meet the Cruisers</h2>
-            <p>We’re a group of car, truck and motorcycle enthusiasts based in Winder, Georgia. Our shows bring neighbors together for toy drives, family benefits and tributes to local veterans.</p>
-            <p>Bring a vehicle to show or stop by to see what’s parked in the next row.</p>
+            <p>Barrow County Cruisers brings together people who love everything on wheels. From vehicles of the 1920s to modern builds and beyond, cars, trucks and bikes of all styles are welcome.</p>
+            <p>Monthly shows bring friends and fellow enthusiasts together in a fun atmosphere. The club is especially proud of its big trophies and its annual Battle of the Best competition.</p>
+            <p>Some shows also support local causes. Past events have included food pantry collections and toy drives, while benefit shows have raised support for local families.</p>
             <a href="https://www.facebook.com/share/g/1GnszEgoTB/" target="_blank" rel="noopener noreferrer">Join us on Facebook →</a></div>
         </div>
+        <section class="club-awards" aria-labelledby="clubAwardsTitle">
+            <div class="kicker">At the shows</div>
+            <h2 id="clubAwardsTitle">Awards and competition</h2>
+            <p>Monthly shows feature a range of awards celebrating vehicles and the people who come to see them.</p>
+            <ul class="club-award-list">
+                <li><span class="club-award-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5h8v5a4 4 0 0 1-8 0zM8 7H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 14v5m-5 1h10"/></svg></span><span><strong>Top 10–20 Awards</strong><small>Show placements</small></span></li>
+                <li><span class="club-award-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.7 6.3.9-4.5 4.4 1 6.2-5.5-3-5.5 3 1-6.2L3 9.6l6.3-.9z"/></svg></span><span><strong>Best in Show</strong><small>Overall standout</small></span></li>
+                <li><span class="club-award-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2a6 6 0 0 1 12 0v2m1-14a3 3 0 0 1 0 6m2 2a5 5 0 0 1 3 5v1"/></svg></span><span><strong>People’s Choice</strong><small>Community vote</small></span></li>
+                <li><span class="club-award-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 8c0 5-8 11-8 11S4 13 4 8a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 8z"/></svg></span><span><strong>Ladies’ Choice</strong><small>Ladies’ selection</small></span></li>
+                <li><span class="club-award-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 13 2-5h12l2 5v5H4zM4 13h16M7 18v2m10-2v2M7 15h2m6 0h2"/></svg></span><span><strong>Best in Class</strong><small>Make and style categories</small></span></li>
+                <li><span class="club-award-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 10h.1m5.9 0h.1M9 15q3 3 6 0"/></svg></span><span><strong>Kids’ Choice</strong><small>Young enthusiasts’ pick</small></span></li>
+            </ul>
+            <p class="award-note">Class awards can include Ford, Chevy, Mopar and imports. Kids’ Choice joined the lineup in February 2025, giving younger visitors a chance to take part.</p>
+        </section>
     </div>
 </section>
 
@@ -7538,6 +7584,126 @@ for (const eventName of ["dragenter", "dragover", "dragleave", "drop"]) {
 }
 updateQuality();
 
+})();
+</script>
+
+<script>
+(() => {
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const carPhotos = [
+        ["trunk-or-treat-2026/Show Photos/IMG_2422.webp", "Red classic car at Trunk or Treat"],
+        ["trunk-or-treat-2026/Show Photos/IMG_2420.webp", "Show vehicle at Trunk or Treat"],
+        ["trunk-or-treat-2026/Show Photos/IMG_2432.webp", "Blue muscle car at Trunk or Treat"],
+        ["trunk-or-treat-2026/Show Photos/IMG_2436.webp", "Show vehicle at Trunk or Treat"],
+        ["trunk-or-treat-2026/Show Photos/IMG_2440.webp", "Silver sports car at Trunk or Treat"],
+        ["trunk-or-treat-2026/Show Photos/IMG_2445.webp", "Show vehicle at Trunk or Treat"],
+        ["trunk-or-treat-2026/Show Photos/IMG_2451.webp", "Blue classic car at Trunk or Treat"],
+        ["veterans-day-2026/Show Photos/IMG_2200.webp", "Classic truck at Honoring Our Veterans"],
+        ["veterans-day-2026/Show Photos/IMG_2250.webp", "Jeep at Honoring Our Veterans"],
+        ["veterans-day-2026/Show Photos/IMG_2300.webp", "Classic car at Honoring Our Veterans"]
+    ];
+    const storyPhotos = [
+        ["veterans-day-2026/Show Photos/IMG_2340.webp", "Trophy presentation at Honoring Our Veterans"],
+        ["veterans-day-2026/Show Photos/IMG_2330.webp", "Veterans show trophy presentation"],
+        ["veterans-day-2026/Show Photos/IMG_2345.webp", "Cruisers at the veterans show"],
+        ["veterans-day-2026/Show Photos/IMG_2350.webp", "Cruisers celebrating a trophy winner"],
+        ["veterans-day-2026/Show Photos/IMG_2360.webp", "Cruisers presenting a trophy"],
+        ["veterans-day-2026/Show Photos/IMG_2370.webp", "Award recipients at the veterans show"],
+        ["veterans-day-2026/Show Photos/IMG_2380.webp", "Trophy presentation at the veterans show"],
+        ["veterans-day-2026/Show Photos/IMG_2390.webp", "Cruisers with a trophy recipient"],
+        ["veterans-day-2026/Show Photos/IMG_2400.webp", "Group photo at the veterans show"]
+    ];
+    function setupSlideshow(id, photos, interval) {
+        const button = document.getElementById(id);
+        if (!button) return;
+        let current = 0, layer = button.querySelector("img"), timer, loading = false;
+        let inView = id === "homeCarSlideshow", paused = reducedMotion.matches;
+        const controls = document.createElement("div");
+        controls.className = "home-slide-controls" + (id === "homeStorySlideshow" ? " story-slide-controls" : "");
+        controls.innerHTML = '<button type="button" data-slide="prev" aria-label="Previous photo">‹</button><span class="slide-count"></span><button type="button" data-slide="next" aria-label="Next photo">›</button><button type="button" data-slide="pause" aria-label="Pause slideshow">Ⅱ</button>';
+        button.insertAdjacentElement("afterend", controls);
+        const counter = controls.querySelector(".slide-count");
+        const pauseButton = controls.querySelector('[data-slide="pause"]');
+        function updateCount() { counter.textContent = String(current + 1).padStart(2, "0") + " / " + String(photos.length).padStart(2, "0"); }
+        function updatePause() {
+            pauseButton.textContent = paused ? "▶" : "Ⅱ";
+            pauseButton.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+        }
+        updateCount();
+        updatePause();
+        function canAdvance() {
+            return inView && !document.hidden &&
+                !paused &&
+                document.getElementById("page-home").classList.contains("active") &&
+                !document.getElementById("photoLightbox").open;
+        }
+        function schedule() {
+            clearTimeout(timer);
+            if (canAdvance()) timer = setTimeout(() => advance(), interval);
+        }
+        async function advance(direction = 1, manual = false) {
+            if ((!manual && !canAdvance()) || loading) { schedule(); return; }
+            loading = true;
+            const next = (current + direction + photos.length) % photos.length;
+            const [path, description] = photos[next];
+            const incoming = new Image();
+            incoming.className = "slide-layer";
+            incoming.alt = description;
+            incoming.setAttribute("aria-hidden", "true");
+            incoming.src = path;
+            try {
+                await incoming.decode();
+                if (!manual && !canAdvance()) return;
+                const outgoing = layer;
+                button.append(incoming);
+                // Paint the new layer at zero opacity before starting the fade.
+                await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                incoming.classList.add("is-visible");
+                outgoing.classList.remove("is-visible");
+                outgoing.setAttribute("aria-hidden", "true");
+                incoming.removeAttribute("aria-hidden");
+                layer = incoming;
+                current = next;
+                updateCount();
+                setTimeout(() => outgoing.remove(), 1700);
+            } catch {
+                incoming.remove();
+                console.warn("Could not load slideshow image:", path);
+            } finally {
+                loading = false;
+                schedule();
+            }
+        }
+        button.addEventListener("click", () => {
+            const [path, description] = photos[current];
+            openPhoto(path, description, path.split("/").pop());
+        });
+        controls.addEventListener("click", event => {
+            const action = event.target.closest("button")?.dataset.slide;
+            if (action === "prev" || action === "next") advance(action === "prev" ? -1 : 1, true);
+            if (action === "pause") {
+                paused = !paused;
+                updatePause();
+                schedule();
+            }
+        });
+        document.addEventListener("visibilitychange", schedule);
+        reducedMotion.addEventListener("change", () => {
+            if (reducedMotion.matches) { paused = true; updatePause(); }
+            schedule();
+        });
+        document.getElementById("photoLightbox").addEventListener("close", schedule);
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(entries => {
+                inView = entries[0].isIntersecting;
+                schedule();
+            }, { threshold: 0.15 }).observe(button);
+        } else inView = true;
+        new MutationObserver(schedule).observe(document.getElementById("page-home"), { attributes: true, attributeFilter: ["class"] });
+        schedule();
+    }
+    setupSlideshow("homeCarSlideshow", carPhotos, 3500);
+    setupSlideshow("homeStorySlideshow", storyPhotos, 4000);
 })();
 </script>
 
